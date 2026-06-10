@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GadgetMart – Featured Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ec;
+      --ink: #1c1c1c;
+      --accent: #ff4d00;
+      --card-bg: #fff;
+      --subtle: #e8e4dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Karla', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--ink);
+      padding: 2.5rem 2rem 2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      color: #fff;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    header span {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(28,28,28,0.12);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      background: var(--subtle);
+    }
+
+    .card-body {
+      padding: 1.2rem 1rem;
+      border-top: 3px solid var(--subtle);
+    }
+
+    .card:hover .card-body {
+      border-top-color: var(--accent);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      margin-bottom: 0.4rem;
+    }
+
+    .card .price {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.6rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      color: #888;
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+      color: #aaa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-top: 1px solid var(--subtle);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding: 0 1rem;
+      }
+      .card h2 { font-size: 0.9rem; }
+      .card .price { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 380px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GadgetMart</h1>
+    <span>Featured Products</span>
+  </header>
+
+  <main class="product-grid" aria-label="Product listing">
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Wireless Headphones" />
+      <div class="card-body">
+        <span class="tag">Audio</span>
+        <h2>Wireless Headphones</h2>
+        <p class="price">₹1,499</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Smartwatch" />
+      <div class="card-body">
+        <span class="tag">Wearables</span>
+        <h2>Smartwatch Pro</h2>
+        <p class="price">₹2,999</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&q=80" alt="Bluetooth Speaker" />
+      <div class="card-body">
+        <span class="tag">Audio</span>
+        <h2>Bluetooth Speaker</h2>
+        <p class="price">₹999</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1644571669401-9ab344866592?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Power Bank" />
+      <div class="card-body">
+        <span class="tag">Accessories</span>
+        <h2>Power Bank 20K</h2>
+        <p class="price">₹699</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80" alt="Fitness Tracker" />
+      <div class="card-body">
+        <span class="tag">Fitness</span>
+        <h2>Fitness Band</h2>
+        <p class="price">₹1,199</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1616578781650-cd818fa41e57?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="USB-C Hub" />
+      <div class="card-body">
+        <span class="tag">Accessories</span>
+        <h2>USB-C Hub 7-in-1</h2>
+        <p class="price">₹1,899</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 GadgetMart · All rights reserved</p>
+  </footer>
+
+</body>
+</html>
